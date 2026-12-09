@@ -1,0 +1,38 @@
+name: PantauWiFi
+options:
+  bundleIdPrefix: com.contoh
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  PantauWiFi:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: "Pantau WiFi"
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: "Pantau WiFi memindai perangkat yang terhubung ke WiFi yang sama dengan HP ini."
+        NSLocationWhenInUseUsageDescription: "Izin lokasi diperlukan iOS agar aplikasi diizinkan membaca nama WiFi (SSID) yang sedang terhubung."
+        NSBonjourServices:
+          - _device-info._tcp
+          - _airplay._tcp
+          - _googlecast._tcp
+          - _raop._tcp
+          - _http._tcp
+          - _ipp._tcp
+          - _workstation._tcp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.contoh.pantauwifi
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        ENABLE_BITCODE: NO
+    entitlements:
+      path: Sources/PantauWiFi.entitlements
+      properties:
+        com.apple.developer.networking.wifi-info: true
